@@ -1,0 +1,57 @@
+{
+ "lines": 200397,
+ "macro": {
+  "f1_201": 0.9264384438378054,
+  "fpr_201": 0.03362076278587005,
+  "f1_193_on_201_test": 0.9556930697038947,
+  "fpr_193_on_201_test": 0.024100799808752685,
+  "f1_193_dialect_tests_removed": 0.9578292438085516,
+  "fpr_193_dialect_tests_removed": 0.019085213325641864
+ },
+ "ordering": {
+  "f1_201_below_f1_193_both_readings": true,
+  "max_dialect_f1": 0.497994446158593,
+  "mean_dialect_f1": 0.22067059481839738,
+  "mean_other_f1": 0.9556930697038947,
+  "yue_hant_f1": 0.004004004004004004,
+  "yue_hant_share_predicted_zho_hant": 0.9919759277833501,
+  "spearman_dev_f1_vs_paper_devtest_f1": 0.9330146298211911,
+  "mean_abs_diff_dev_f1_vs_paper_devtest_f1": 0.00303875365245286
+ },
+ "chinese_confusion": {
+  "zho_Hans": {
+   "zho_Hans": 995,
+   "zho_Hant": 2,
+   "yue_Hant": 0
+  },
+  "zho_Hant": {
+   "zho_Hans": 4,
+   "zho_Hant": 992,
+   "yue_Hant": 0
+  },
+  "yue_Hant": {
+   "zho_Hans": 5,
+   "zho_Hant": 989,
+   "yue_Hant": 2
+  }
+ },
+ "discriminating_power": {
+  "100": {
+   "se_macro_f1_one_arm": 0.0015132130726591816,
+   "conservative_paired_half_width": 0.005931795244823992
+  },
+  "250": {
+   "se_macro_f1_one_arm": 0.0009495153233237102,
+   "conservative_paired_half_width": 0.003722100067428944
+  },
+  "500": {
+   "se_macro_f1_one_arm": 0.0006535719812263651,
+   "conservative_paired_half_width": 0.002562002166407351
+  },
+  "997": {
+   "se_macro_f1_one_arm": 0.0004980368291269757,
+   "conservative_paired_half_width": 0.0019523043701777448
+  }
+ }
+}
+exit 0

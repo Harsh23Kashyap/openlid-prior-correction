@@ -1,0 +1,60 @@
+{
+  "paper": {
+    "title": "An Open Dataset and Model for Language Identification",
+    "version": "ACL 2023 short paper, DOI 10.18653/v1/2023.acl-short.75 (ACL Anthology PDF); arXiv 2305.13820v1 LaTeX source used for table and figure files",
+    "url": "https://aclanthology.org/2023.acl-short.75.pdf",
+    "pdf_sha256": "3bbefc0eb8e083af969ea05be1bb3016d40837b5eb5199c2588f653e43c9158c"
+  },
+  "depth": "express",
+  "sections_read": [
+    "Abstract",
+    "1 Introduction",
+    "2 Background",
+    "3 Dataset (3.1 Data sources, 3.1.1 Language selection, 3.2 Manual audit process, 3.3 Preprocessing, 3.4 Dataset description)",
+    "4 Model and hardware",
+    "5 Evaluation (5.1 Test sets, 5.2 Other LID systems)",
+    "6 Results (Performance by language category, Case study: Chinese languages)",
+    "7 Conclusion",
+    "Limitations",
+    "Ethics Statement",
+    "Table 1",
+    "Table 2",
+    "Figure 1",
+    "Appendix A Data sources",
+    "Appendix B Performance of our LID model by language (per-language table, all 201 rows parsed)"
+  ],
+  "pages_total": 14,
+  "pages_read": 10,
+  "pages_skimmed": 4,
+  "pages_read_list": [1, 2, 3, 4, 5, 10, 11, 12, 13, 14],
+  "pages_skimmed_list": [6, 7, 8, 9],
+  "pages_skimmed_note": "Pages 6 to 9 are the acknowledgements tail and the reference list; nothing is claimed from them.",
+  "figures_total": 1,
+  "figures_inspected": [
+    "Figure 1: confusion matrices for zho_Hans, zho_Hant and yue_Hant, OpenLID (left) and NLLB (right); rendered to PNG from chinese-confusion.pdf in the arXiv v1 source and viewed as an image"
+  ],
+  "tables_inspected": ["Table 1", "Table 2", "Appendix B per-language table (201 rows)"],
+  "code": {
+    "repo": "https://github.com/laurieburchell/open-lid-dataset",
+    "commit": "797e89685fa1950451849eb693a04cba16449804",
+    "license": "GPL-3.0",
+    "files_read": [
+      {"path": "README.md", "lines": 78},
+      {"path": "LICENSE", "lines": 674},
+      {"path": "licenses.md", "lines": 27}
+    ]
+  },
+  "excluded": [
+    {"path": "lid201-data.tsv.gz (training data, about 21 GB, hosted at data.statmt.org)", "reason": "Training is not reproduced; only the released model is evaluated."},
+    {"path": "languages.md, citations.bib and any other repo files", "reason": "Not on the evaluation path; the repo tree was not listed in this stage."}
+  ],
+  "open_questions": [
+    "FPR unit: per-language FPR values reach 1.1280 (arb_Arab), so they are percentages; the mean over all 201 rows is 0.0332, matching Table 1's 0.033, so Table 1's FPR is also a percentage. The paper does not state the unit.",
+    "The 193-language column of Table 1 (ours 0.959 F1, 0.020 FPR; NLLB 0.950, 0.023) does not equal the mean of the appendix rows for the same 193 languages (ours 0.9568, 0.0234; NLLB 0.9467, 0.0441). Likely Table 1 recomputed the metrics after removing the 8 Arabic dialect test sets, which removes false positives into classes such as arb_Arab, but the paper does not say so.",
+    "How NLLB predictions of labels outside FLORES-200* (NLLB has 218 labels) were scored.",
+    "Whether test sentences were preprocessed before prediction (training data went through Moses cleaning scripts; the paper says nothing about the test side).",
+    "Whether the Hugging Face model.bin (repo last modified 2025-09-05) is byte-identical to the 2022 data.statmt.org lid201-model.bin used in the paper.",
+    "Whether the code repository contains an evaluation script; its file tree was not listed.",
+    "The timing sentence counts 206,448 test lines, which is 204 languages times 1012, not the 201-language FLORES-200* set; timing is not a reproduction target."
+  ]
+}

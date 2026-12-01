@@ -1,0 +1,3 @@
+{"step": "predict", "state": "start"}
+{"step": "predict", "state": "end", "returncode": 0, "seconds": 48.271}
+{"step": "analysis", "state": "end", "outcome": "tie"}

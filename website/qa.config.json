@@ -1,0 +1,157 @@
+{
+ "base": "/",
+ "readySelector": "#app[data-ready]",
+ "retrySelector": "#retry",
+ "errorSelector": "#error",
+ "storageKeys": [
+  "lid-prior-inspector"
+ ],
+ "colorSchemes": [
+  "light",
+  "dark"
+ ],
+ "steps": [
+  {
+   "name": "pick the Mesopotamian Arabic line",
+   "actions": [
+    {
+     "select": [
+      "#case",
+      "dialect-fixed"
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "text": [
+      "#cmp-after",
+      "acm_Arab"
+     ]
+    },
+    {
+     "text": [
+      "#cmp-none",
+      "arb_Arab"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "set half strength",
+   "actions": [
+    {
+     "click": "[data-strength=half]"
+    }
+   ],
+   "expect": [
+    {
+     "text": [
+      "#cmp-after",
+      "arb_Arab"
+     ]
+    },
+    {
+     "text": [
+      "#col-adj-h",
+      "half strength"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "pick the Afrikaans line at full strength",
+   "actions": [
+    {
+     "select": [
+      "#case",
+      "other-lost"
+     ]
+    },
+    {
+     "click": "[data-strength=full]"
+    }
+   ],
+   "expect": [
+    {
+     "text": [
+      "#cmp-after",
+      "lim_Latn"
+     ]
+    },
+    {
+     "text": [
+      "#cmp-none",
+      "afr_Latn"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "the Yue line kept wrong shows its gold label lower down",
+   "actions": [
+    {
+     "select": [
+      "#case",
+      "yue-kept"
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "count": [
+      "#col-raw li",
+      4
+     ]
+    },
+    {
+     "text": [
+      "#col-raw li.is-gold",
+      "yue_Hant"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "open methods and limits",
+   "actions": [
+    {
+     "click": "#methods summary"
+    }
+   ],
+   "expect": [
+    {
+     "visible": "#methods p"
+    }
+   ]
+  }
+ ],
+ "motion": {
+  "reducedExpect": [
+   {
+    "hidden": "#play"
+   }
+  ],
+  "play": "#play",
+  "pausedExpect": [
+   {
+    "text": [
+     "#playstate",
+     "Paused"
+    ]
+   }
+  ]
+ },
+ "export": {
+  "before": [
+   {
+    "select": [
+     "#case",
+     "yue-fixed"
+    ]
+   }
+  ],
+  "trigger": "#export",
+  "checker": "python3 website/tools/check_export.py {file}"
+ },
+ "minTabStops": 6
+}

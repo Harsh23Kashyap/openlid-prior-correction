@@ -1,0 +1,15 @@
+# Structural numbers shown on the site that are not results.
+# Sampling exponent from the paper, Section 3.3, and the section number itself.
+0.3
+3.3
+# Publication year of the paper.
+2023
+# License version of FLORES-200 (CC BY-SA 4.0) and of the Unslop list (CC BY 4.0).
+4.0
+# FLORES-200 devtest line ids of the 6 saved lines (identifiers, not results).
+511
+1
+916
+2
+239
+855

@@ -1,0 +1,10 @@
+{
+ "ran": true,
+ "exit_code": 0,
+ "outputs": [
+  "results/extension/predictions-devtest.npz",
+  "results/extension/metrics.json",
+  "results/extension/receipt-predict.json.gz"
+ ],
+ "failure_kept": false
+}

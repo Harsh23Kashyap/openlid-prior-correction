@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="light dark">
+  <title>Does OpenLID's training prior explain its confusions?</title>
+  <meta name="description" content="An independent replay of OpenLID on FLORES-200 devtest, and a test of dividing its scores by the training prior.">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <main id="main">
+    <header class="opening">
+      <div class="opening-text">
+        <h1>Does OpenLID's training prior explain its confusions?</h1>
+        <p class="lede">OpenLID labels a line of text with one of 201 languages. It reads most Yue Chinese lines as Traditional Chinese and confuses 8 Arabic dialects with Modern Standard Arabic. Its training lines were sampled in proportion to p<sub>l</sub><sup>0.3</sup>, so we divided its scores by that prior to see whether the confusions go away.</p>
+        <dl class="results pair-list">
+          <dt>Paper, FLORES-200 devtest</dt>
+          <dd>Macro F1 0.927, macro FPR 0.033 (percent), Table 1</dd>
+          <dt>Our replay, same model and devtest</dt>
+          <dd>Macro F1 0.9273, macro FPR 0.0332, 203,412 lines</dd>
+          <dt>Our test, scores divided by the prior</dt>
+          <dd>Macro F1 0.9299, a change of +0.00264 (95% interval 0.00230 to 0.00299, 1012 sentence ids): a tie under our sealed rule</dd>
+        </dl>
+        <p class="actions"><a class="action" href="#inspector">Inspect a saved line</a></p>
+      </div>
+      <aside class="saved-line" aria-labelledby="saved-h">
+        <h2 id="saved-h" class="small-h">Saved line: Yue Chinese, devtest line 511</h2>
+        <p class="sentence" lang="yue-Hant">虛擬鷹架在軟件中內部化，旨在提問、激發和解釋學生難以獨自處理的程序。</p>
+        <dl class="pair-list compact">
+          <dt>Gold label</dt><dd><span class="holder gold">yue_Hant</span></dd>
+          <dt>Model's decision</dt><dd><span class="holder">zho_Hant</span> <span class="mark wrong">wrong</span></dd>
+          <dt>After the prior</dt><dd><span class="holder">yue_Hant</span> <span class="mark right">right</span></dd>
+        </dl>
+        <p class="note">Fixes like this one are rare. Yue Chinese recall went from 3 to 6 of 1012 lines.</p>
+      </aside>
+    </header>
+
+    <p id="status" class="status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
+    <div id="error" class="error" hidden>
+      <p>The saved results could not be loaded, so the chart and the line inspector are missing. The text on this page does not depend on them.</p>
+      <button id="retry" type="button">Retry</button>
+    </div>
+
+    <section id="paper" aria-labelledby="paper-h">
+      <h2 id="paper-h">The paper: OpenLID on FLORES-200 devtest</h2>
+      <p>Burchell, Birch, Bogoychev and Heafield (ACL 2023) released an audited open training set for 201 languages and OpenLID, a fastText classifier trained on it. fastText scores every language from a line's character n-grams and picks the top score. Training lines were sampled in proportion to p<sub>l</sub><sup>0.3</sup> to soften class skew (Section 3.3).</p>
+      <p>On FLORES-200 devtest, the same 1012 sentences in every language, the paper reports macro F1 0.927 and macro FPR 0.033, averaged over classes (Table 1).</p>
+      <h3>Our replay on the same devtest</h3>
+      <p>The released model, run unchanged, gives macro F1 0.9273 and macro FPR 0.0332 on all 203,412 lines. Per-class F1 differs from Appendix B by 0.00007 on average.</p>
+    </section>
+
+    <section id="ours" aria-labelledby="ours-h">
+      <h2 id="ours-h">Our test: dividing by the training prior, same devtest</h2>
+      <p>The corrected rule picks the highest log p(l|x) minus 0.3 log n<sub>l</sub>, with n<sub>l</sub> the paper's training line count. Macro F1 moved from 0.9273 to 0.9299, a change of +0.00264 (95% paired bootstrap interval 0.00230 to 0.00299 over 1012 sentence ids). The interval lies inside the tie margin of plus or minus 0.005, so the rule sealed before the run calls it a tie; the target of +0.005 was missed.</p>
+      <figure class="chart-figure" aria-labelledby="chart-cap">
+        <div id="chart" class="chart-box scroll-region" role="region" aria-label="Interval strip of the change in macro F1" tabindex="0"></div>
+        <figcaption id="chart-cap">Change in macro F1 over 201 classes with 95% intervals, against the tie band of plus or minus 0.005 (shaded) and the target (dashed).</figcaption>
+      </figure>
+    </section>
+
+    <section id="inspector" aria-labelledby="inspector-h">
+      <h2 id="inspector-h">Line inspector: one devtest line under both rules</h2>
+      <p>Pick a saved line, step the correction from none to full, and download the record.</p>
+      <div id="app" class="inspector" hidden></div>
+    </section>
+
+    <section id="more" aria-labelledby="more-h">
+      <h2 id="more-h">Details</h2>
+      <details id="replicated">
+        <summary>Our replay: what was replicated</summary>
+        <p>Table 1's OpenLID row on FLORES-200 devtest: the released model, the raw top-score rule, all 201 classes and 203,412 lines. Macro F1 0.9273 against 0.927, macro FPR 0.0332 against 0.033, mean absolute per-class F1 difference from Appendix B 0.00007. The NLLB lid218e and CLD3 rows were not run.</p>
+      </details>
+      <details id="extended">
+        <summary>Our test: sealed rule, precision floors and controls</summary>
+        <p>The decision rule, tie margin, target and placebos were written and sealed on this laptop before any devtest line was predicted. That is a local freeze; nothing was pre-registered publicly. Both precision floors held: interval half-width 0.00035 (limit 0.0025) and 1383 discordant lines (minimum 50). On 935 of them only the corrected rule is right; on 448 only the raw rule is right. The bootstrap used 2000 resamples over the 1012 sentence ids, seed 20261201.</p>
+        <h3>Controls: permuted priors and half strength</h3>
+        <p>The same shifts applied to randomly permuted languages, 5 seeds, gave changes from -0.00272 to -0.00006. None of the 5 was positive, and 4 of the 5 intervals sat below zero. Half-strength correction (0.5 of the shift) gave +0.00149, interval 0.00125 to 0.00174. Macro FPR went from 0.0332 to 0.0320. Both are descriptive only.</p>
+      </details>
+      <details id="landed">
+        <summary>Where the change landed: per-class results, same devtest</summary>
+        <p>The named confusions mostly stayed. Yue Chinese recall went from 3 to 6 of 1012 lines. Mean recall over the 9 low-count confusion classes (8 Arabic dialects and Yue Chinese) went from 0.2440 to 0.2565. False positives into arb_Arab plus zho_Hant fell from 3299 to 2540, and arb_Arab recall fell with them, from 599 to 467 of 1012 lines.</p>
+        <p>Most of the gain came from elsewhere. Of the summed per-class F1 change, 0.531 over 201 classes, 0.515 came from the 190 classes outside the named groups, 0.012 from the 9 low-count classes and 0.004 from arb_Arab and zho_Hant. 80 classes rose, 56 fell and 65 did not change. This split was computed after the run.</p>
+      </details>
+      <details id="application">
+        <summary>What the line inspector does</summary>
+        <p>It holds 6 saved devtest lines, picked from the stored decisions to cover three outcomes: fixed by the correction, wrong under both rules, and right before but wrong after. For each line it orders the stored top candidates by raw score and by corrected score and marks the gold label. The download is a JSON record with the package version, the data hash and the claim ids; website/tools/check_export.py accepts it only if the data hash matches and every decision follows from the stored scores.</p>
+      </details>
+      <details id="methods">
+        <summary>Methods and limits</summary>
+        <p>The training counts n<sub>l</sub> come from the paper's Appendix B and the exponent 0.3 from its Section 3.3; the training data itself was not counted. The test covers one domain with a uniform class mix, so it says nothing about skewed real traffic, where this correction is the wrong one. A fitted per-class offset could still find a prior effect that this fixed correction misses.</p>
+        <p>A protocol label error is recorded in AMENDMENT-1.md: the measure named "mean F1 over the other 192 classes" is a mean over 190 classes (0.9668 for the raw rule, 0.9695 corrected). It does not affect the primary result.</p>
+      </details>
+      <details id="evidence">
+        <summary>Evidence and checks</summary>
+        <p>A separately written validator passed 24 of 24 checks and rejected 11 of 11 planted corruptions. A clean rerun on this laptop matched exactly, 0 differences over 17 fields; a rerun on a different CPU is unrun. Every result on this page is listed in claims.json with its evidence file; structural numbers such as line ids are listed in website/claims-allow.txt.</p>
+      </details>
+      <details id="sources">
+        <summary>Sources and licenses</summary>
+        <ul>
+          <li>Paper: <a href="https://aclanthology.org/2023.acl-short.75/">ACL Anthology page</a> and <a href="https://arxiv.org/abs/2305.13820">arXiv abstract</a>.</li>
+          <li>Model: <a href="https://huggingface.co/laurievb/OpenLID">OpenLID on Hugging Face</a>, GPL-3.0 per its model card.</li>
+          <li>Test sentences: <a href="https://github.com/facebookresearch/flores">FLORES-200</a>, CC BY-SA 4.0. The 6 sentences shown here are quoted unchanged.</li>
+          <li>Design review: the Unslop signs list by Damir Sokolovsky, CC BY 4.0.</li>
+        </ul>
+      </details>
+    </section>
+  </main>
+  <footer>
+    <p>Built by Harsh Kashyap.</p>
+    <p>An independent study of An Open Dataset and Model for Language Identification (Burchell, Birch, Bogoychev and Heafield); not affiliated with or endorsed by its authors.</p>
+  </footer>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

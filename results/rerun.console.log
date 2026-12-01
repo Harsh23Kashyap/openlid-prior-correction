@@ -1,0 +1,12 @@
+{
+ "delta_macro_f1_201": 0.002641467673126896,
+ "ci95": [
+  0.0022986087524269837,
+  0.002990547154390868
+ ],
+ "discordant_lines": 1383,
+ "control_only_correct": 448,
+ "corrected_only_correct": 935,
+ "outcome": "tie"
+}
+exit 0

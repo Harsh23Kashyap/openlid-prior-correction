@@ -1,0 +1,172 @@
+{
+ "pairs": [
+  {
+   "name": "light text on page",
+   "fg": "#1f1d17",
+   "bg": "#f6f4ee",
+   "kind": "text"
+  },
+  {
+   "name": "light secondary text on page",
+   "fg": "#4f4b40",
+   "bg": "#f6f4ee",
+   "kind": "text"
+  },
+  {
+   "name": "light muted text on page",
+   "fg": "#6b665a",
+   "bg": "#f6f4ee",
+   "kind": "text"
+  },
+  {
+   "name": "light text on raised surface",
+   "fg": "#1f1d17",
+   "bg": "#ece8dc",
+   "kind": "text"
+  },
+  {
+   "name": "light secondary text on raised surface",
+   "fg": "#4f4b40",
+   "bg": "#ece8dc",
+   "kind": "text"
+  },
+  {
+   "name": "light muted text on raised surface",
+   "fg": "#5c574b",
+   "bg": "#ece8dc",
+   "kind": "text"
+  },
+  {
+   "name": "light text on brass fill",
+   "fg": "#1f1d17",
+   "bg": "#c4a81c",
+   "kind": "text"
+  },
+  {
+   "name": "light right mark on page",
+   "fg": "#2f5e3a",
+   "bg": "#f6f4ee",
+   "kind": "text"
+  },
+  {
+   "name": "light wrong mark on page",
+   "fg": "#8b2f2f",
+   "bg": "#f6f4ee",
+   "kind": "text"
+  },
+  {
+   "name": "light right mark on raised surface",
+   "fg": "#2f5e3a",
+   "bg": "#ece8dc",
+   "kind": "text"
+  },
+  {
+   "name": "light wrong mark on raised surface",
+   "fg": "#8b2f2f",
+   "bg": "#ece8dc",
+   "kind": "text"
+  },
+  {
+   "name": "light chart line on page",
+   "fg": "#4f4b40",
+   "bg": "#f6f4ee",
+   "kind": "ui"
+  },
+  {
+   "name": "light control border on page",
+   "fg": "#6b665a",
+   "bg": "#f6f4ee",
+   "kind": "ui"
+  },
+  {
+   "name": "light pressed step text",
+   "fg": "#f6f4ee",
+   "bg": "#1f1d17",
+   "kind": "text"
+  },
+  {
+   "name": "dark text on page",
+   "fg": "#ece8dc",
+   "bg": "#191813",
+   "kind": "text"
+  },
+  {
+   "name": "dark secondary text on page",
+   "fg": "#b7b1a2",
+   "bg": "#191813",
+   "kind": "text"
+  },
+  {
+   "name": "dark muted text on page",
+   "fg": "#9a9485",
+   "bg": "#191813",
+   "kind": "text"
+  },
+  {
+   "name": "dark text on raised surface",
+   "fg": "#ece8dc",
+   "bg": "#24221b",
+   "kind": "text"
+  },
+  {
+   "name": "dark secondary text on raised surface",
+   "fg": "#b7b1a2",
+   "bg": "#24221b",
+   "kind": "text"
+  },
+  {
+   "name": "dark muted text on raised surface",
+   "fg": "#9a9485",
+   "bg": "#24221b",
+   "kind": "text"
+  },
+  {
+   "name": "dark text on brass fill",
+   "fg": "#191813",
+   "bg": "#d2b83a",
+   "kind": "text"
+  },
+  {
+   "name": "dark right mark on page",
+   "fg": "#8fc79b",
+   "bg": "#191813",
+   "kind": "text"
+  },
+  {
+   "name": "dark wrong mark on page",
+   "fg": "#e39a8f",
+   "bg": "#191813",
+   "kind": "text"
+  },
+  {
+   "name": "dark right mark on raised surface",
+   "fg": "#8fc79b",
+   "bg": "#24221b",
+   "kind": "text"
+  },
+  {
+   "name": "dark wrong mark on raised surface",
+   "fg": "#e39a8f",
+   "bg": "#24221b",
+   "kind": "text"
+  },
+  {
+   "name": "dark chart line on page",
+   "fg": "#b7b1a2",
+   "bg": "#191813",
+   "kind": "ui"
+  },
+  {
+   "name": "dark control border on page",
+   "fg": "#9a9485",
+   "bg": "#191813",
+   "kind": "ui"
+  },
+  {
+   "name": "dark pressed step text",
+   "fg": "#191813",
+   "bg": "#ece8dc",
+   "kind": "text"
+  }
+ ]
+}

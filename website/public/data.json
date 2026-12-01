@@ -1,0 +1,1212 @@
+{
+ "schema": 1,
+ "package_version": "1.0.0",
+ "claims": [
+  {
+   "id": "C1",
+   "text": "On 203,412 FLORES-200 devtest lines over 201 classes, dividing OpenLID's posterior by its training prior moved macro F1 from 0.9273 (control) to 0.9299.",
+   "display_values": [
+    "203,412",
+    "200",
+    "201",
+    "0.9273",
+    "0.9299"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "Delta macro F1 is +0.00264, 95% paired cluster bootstrap interval [0.00230, 0.00299], from 2000 resamples over 1012 sentence ids (seed 20261201).",
+   "display_values": [
+    "0.00264",
+    "95",
+    "0.00230",
+    "0.00299",
+    "2000",
+    "1012",
+    "20261201"
+   ]
+  },
+  {
+   "id": "C3",
+   "text": "The sealed decision rule returns a tie: the interval lies inside plus or minus 0.005, and the target of Delta at least 0.005 with the interval above zero was missed.",
+   "display_values": [
+    "0.005",
+    "0.00299"
+   ]
+  },
+  {
+   "id": "C4",
+   "text": "Both precision floors were met: half-width 0.00035 (limit 0.0025) and 1383 discordant lines (minimum 50), 935 where only the corrected decision is right and 448 where only the control is right.",
+   "display_values": [
+    "0.00035",
+    "0.0025",
+    "1383",
+    "50",
+    "935",
+    "448"
+   ]
+  },
+  {
+   "id": "C5",
+   "text": "The control replays Table 1 within tolerance: macro F1 0.9273 against 0.927, macro FPR 0.0332 against 0.033 (percent), mean absolute per-class F1 difference from Appendix B 0.00007 over 201 classes.",
+   "display_values": [
+    "0.9273",
+    "0.927",
+    "0.0332",
+    "0.033",
+    "0.00007",
+    "201",
+    "1"
+   ]
+  },
+  {
+   "id": "C6",
+   "text": "Five permuted-prior placebos gave Delta from -0.00272 to -0.00006; none of 5 was positive and 4 of 5 intervals sat below zero.",
+   "display_values": [
+    "5",
+    "-0.00272",
+    "-0.00006",
+    "4",
+    "3"
+   ]
+  },
+  {
+   "id": "C7",
+   "text": "Half-strength correction gave Delta +0.00149, interval [0.00125, 0.00174], descriptive only.",
+   "display_values": [
+    "0.00149",
+    "0.00125",
+    "0.00174",
+    "0.5"
+   ]
+  },
+  {
+   "id": "C8",
+   "text": "Macro FPR over 201 classes went from 0.0332 (control) to 0.0320 (corrected), descriptive only.",
+   "display_values": [
+    "0.0332",
+    "0.0320",
+    "201"
+   ]
+  },
+  {
+   "id": "C9",
+   "text": "yue_Hant recall went from 3 to 6 of 1012 lines; mean recall over the 9 low-count confusion classes went from 0.2440 to 0.2565; false positives into arb_Arab plus zho_Hant fell from 3299 to 2540.",
+   "display_values": [
+    "3",
+    "6",
+    "1012",
+    "9",
+    "8",
+    "0.2440",
+    "0.2565",
+    "3299",
+    "2540"
+   ]
+  },
+  {
+   "id": "C10",
+   "text": "Of the summed per-class F1 change (0.531 over 201 classes), 0.515 came from the 190 classes outside the named groups, 0.012 from the 9 low-count classes and 0.004 from arb_Arab and zho_Hant; 80 classes rose, 56 fell and 65 did not change.",
+   "display_values": [
+    "0.531",
+    "201",
+    "0.515",
+    "190",
+    "0.012",
+    "9",
+    "0.004",
+    "80",
+    "56",
+    "65"
+   ]
+  },
+  {
+   "id": "C11",
+   "text": "arb_Arab recall fell from 599 to 467 of 1012 lines under the correction, descriptive only.",
+   "display_values": [
+    "599",
+    "467",
+    "1012"
+   ]
+  },
+  {
+   "id": "C12",
+   "text": "The stored mean F1 over the other classes covers 190 classes, not 192: control 0.9668, corrected 0.9695.",
+   "display_values": [
+    "190",
+    "192",
+    "0.9668",
+    "0.9695"
+   ]
+  },
+  {
+   "id": "C13",
+   "text": "A clean rerun on this laptop matched exactly, 0 differences over 17 fields; a rerun on a different CPU is unrun.",
+   "display_values": [
+    "0",
+    "17"
+   ]
+  },
+  {
+   "id": "C14",
+   "text": "The validator passed 24 of 24 checks and rejected 11 of 11 planted corruptions.",
+   "display_values": [
+    "24",
+    "11"
+   ]
+  },
+  {
+   "id": "C15",
+   "text": "NLLB lid218e and CLD3 rows, the quantised model, a second test domain, a novelty search and a rerun on a different CPU are unrun.",
+   "display_values": [
+    "218",
+    "3"
+   ]
+  }
+ ],
+ "prior_exponent": 0.3,
+ "split": "FLORES-200 devtest",
+ "chart": {
+  "tie_margin": {
+   "value": 0.005,
+   "text": "+0.005",
+   "claim": "C3"
+  },
+  "rows": [
+   {
+    "key": "full",
+    "label": "Full correction",
+    "delta": {
+     "value": 0.002641467673126896,
+     "text": "+0.00264",
+     "claim": "C2"
+    },
+    "low": {
+     "value": 0.0022986087524269837,
+     "text": "+0.00230",
+     "claim": "C2"
+    },
+    "high": {
+     "value": 0.002990547154390868,
+     "text": "+0.00299",
+     "claim": "C2"
+    }
+   },
+   {
+    "key": "half",
+    "label": "Half strength",
+    "delta": {
+     "value": 0.0014852019916196113,
+     "text": "+0.00149",
+     "claim": "C7"
+    },
+    "low": {
+     "value": 0.0012487997418058755,
+     "text": "+0.00125",
+     "claim": "C7"
+    },
+    "high": {
+     "value": 0.0017400729231236227,
+     "text": "+0.00174",
+     "claim": "C7"
+    }
+   },
+   {
+    "key": "placebo",
+    "label": "Permuted priors, range of 5",
+    "delta": null,
+    "low": {
+     "value": -0.0027160024915088288,
+     "text": "-0.00272",
+     "claim": "C6"
+    },
+    "high": {
+     "value": -5.768527587546313e-05,
+     "text": "-0.00006",
+     "claim": "C6"
+    }
+   }
+  ]
+ },
+ "cases": [
+  {
+   "key": "yue-fixed",
+   "title": "Yue Chinese read as Traditional Chinese, fixed by the correction",
+   "gold": "yue_Hant",
+   "gold_name": "Yue Chinese",
+   "line_id": 511,
+   "sentence": "虛擬鷹架在軟件中內部化，旨在提問、激發和解釋學生難以獨自處理的程序。",
+   "lang": "yue-Hant",
+   "dir": "ltr",
+   "decisions": {
+    "none": "zho_Hant",
+    "half": "yue_Hant",
+    "full": "yue_Hant"
+   },
+   "candidates": [
+    {
+     "code": "zho_Hant",
+     "name": "Chinese (Traditional)",
+     "logp": -0.5793213248252869,
+     "train_lines": 2018541,
+     "shift": 4.35536565935454
+    },
+    {
+     "code": "yue_Hant",
+     "name": "Yue Chinese",
+     "logp": -0.8268729448318481,
+     "train_lines": 63254,
+     "shift": 3.3164740937090555
+    },
+    {
+     "code": "zho_Hans",
+     "name": "Chinese (Simplified)",
+     "logp": -6.2115044593811035,
+     "train_lines": 1046823,
+     "shift": 4.15838112633603
+    },
+    {
+     "code": "prs_Arab",
+     "name": "Dari",
+     "logp": -8.656804084777832,
+     "train_lines": 6662,
+     "shift": 2.6412525056260874
+    },
+    {
+     "code": "bjn_Latn",
+     "name": "Banjar",
+     "logp": -10.449702262878418,
+     "train_lines": 21475,
+     "shift": 2.992393424055737
+    },
+    {
+     "code": "azb_Arab",
+     "name": "South Azerbaijani",
+     "logp": -10.516134262084961,
+     "train_lines": 532,
+     "shift": 1.8829930468024934
+    },
+    {
+     "code": "sat_Olck",
+     "name": "Santali",
+     "logp": -10.854228973388672,
+     "train_lines": 8875,
+     "shift": 2.727298084303085
+    },
+    {
+     "code": "isl_Latn",
+     "name": "Icelandic",
+     "logp": -10.992535591125488,
+     "train_lines": 43554,
+     "shift": 3.2045270479538686
+    },
+    {
+     "code": "awa_Deva",
+     "name": "Awadhi",
+     "logp": -10.99942398071289,
+     "train_lines": 4957,
+     "shift": 2.552566799406172
+    },
+    {
+     "code": "mar_Deva",
+     "name": "Marathi",
+     "logp": -11.004451751708984,
+     "train_lines": 1017951,
+     "shift": 4.1499907024016585
+    },
+    {
+     "code": "mag_Deva",
+     "name": "Magahi",
+     "logp": -11.008113861083984,
+     "train_lines": 6208,
+     "shift": 2.6200782185589166
+    },
+    {
+     "code": "ban_Latn",
+     "name": "Balinese",
+     "logp": -11.107401847839355,
+     "train_lines": 15404,
+     "shift": 2.89271474848044
+    },
+    {
+     "code": "oci_Latn",
+     "name": "Occitan",
+     "logp": -11.138359069824219,
+     "train_lines": 32683,
+     "shift": 3.1183831032078753
+    },
+    {
+     "code": "jpn_Jpan",
+     "name": "Japanese",
+     "logp": -11.1572847366333,
+     "train_lines": 876783,
+     "shift": 4.105204441890538
+    },
+    {
+     "code": "ory_Orya",
+     "name": "Odia",
+     "logp": -11.207768440246582,
+     "train_lines": 92355,
+     "shift": 3.430018537804026
+    },
+    {
+     "code": "tel_Telu",
+     "name": "Telugu",
+     "logp": -11.21596908569336,
+     "train_lines": 276504,
+     "shift": 3.7589941699157996
+    },
+    {
+     "code": "acm_Arab",
+     "name": "Mesopotamian Arabic",
+     "logp": -11.223978996276855,
+     "train_lines": 4862,
+     "shift": 2.546761546462821
+    },
+    {
+     "code": "tzm_Tfng",
+     "name": "Central Atlas Tamazight",
+     "logp": -11.247525215148926,
+     "train_lines": 8142,
+     "shift": 2.7014373387188773
+    },
+    {
+     "code": "mal_Mlym",
+     "name": "Malayalam",
+     "logp": -11.248347282409668,
+     "train_lines": 379786,
+     "shift": 3.854208964552459
+    },
+    {
+     "code": "kan_Knda",
+     "name": "Kannada",
+     "logp": -11.25688362121582,
+     "train_lines": 357780,
+     "shift": 3.8363020654035616
+    }
+   ],
+   "claim_ids": [
+    "C1",
+    "C3",
+    "C9"
+   ]
+  },
+  {
+   "key": "yue-kept",
+   "title": "Yue Chinese read as Traditional Chinese under both rules",
+   "gold": "yue_Hant",
+   "gold_name": "Yue Chinese",
+   "line_id": 1,
+   "sentence": "位於新斯科舍省哈利法克斯的達爾豪西大學醫學教授、加拿大糖尿病協會臨床與科學部門主席埃胡德·烏爾醫生警告，這項研究仍處於早期階段。",
+   "lang": "yue-Hant",
+   "dir": "ltr",
+   "decisions": {
+    "none": "zho_Hant",
+    "half": "zho_Hant",
+    "full": "zho_Hant"
+   },
+   "candidates": [
+    {
+     "code": "zho_Hant",
+     "name": "Chinese (Traditional)",
+     "logp": -4.6492703404510394e-05,
+     "train_lines": 2018541,
+     "shift": 4.35536565935454
+    },
+    {
+     "code": "zho_Hans",
+     "name": "Chinese (Simplified)",
+     "logp": -9.71763801574707,
+     "train_lines": 1046823,
+     "shift": 4.15838112633603
+    },
+    {
+     "code": "jpn_Jpan",
+     "name": "Japanese",
+     "logp": -11.198881149291992,
+     "train_lines": 876783,
+     "shift": 4.105204441890538
+    },
+    {
+     "code": "yue_Hant",
+     "name": "Yue Chinese",
+     "logp": -11.297982215881348,
+     "train_lines": 63254,
+     "shift": 3.3164740937090555
+    },
+    {
+     "code": "prs_Arab",
+     "name": "Dari",
+     "logp": -11.50587272644043,
+     "train_lines": 6662,
+     "shift": 2.6412525056260874
+    },
+    {
+     "code": "sat_Olck",
+     "name": "Santali",
+     "logp": -11.505875587463379,
+     "train_lines": 8875,
+     "shift": 2.727298084303085
+    },
+    {
+     "code": "tzm_Tfng",
+     "name": "Central Atlas Tamazight",
+     "logp": -11.509561538696289,
+     "train_lines": 8142,
+     "shift": 2.7014373387188773
+    },
+    {
+     "code": "mal_Mlym",
+     "name": "Malayalam",
+     "logp": -11.510066032409668,
+     "train_lines": 379786,
+     "shift": 3.854208964552459
+    },
+    {
+     "code": "kan_Knda",
+     "name": "Kannada",
+     "logp": -11.510143280029297,
+     "train_lines": 357780,
+     "shift": 3.8363020654035616
+    },
+    {
+     "code": "ory_Orya",
+     "name": "Odia",
+     "logp": -11.511183738708496,
+     "train_lines": 92355,
+     "shift": 3.430018537804026
+    },
+    {
+     "code": "isl_Latn",
+     "name": "Icelandic",
+     "logp": -11.511336326599121,
+     "train_lines": 43554,
+     "shift": 3.2045270479538686
+    },
+    {
+     "code": "uig_Arab",
+     "name": "Uyghur",
+     "logp": -11.511441230773926,
+     "train_lines": 57231,
+     "shift": 3.2864552965810883
+    },
+    {
+     "code": "lao_Laoo",
+     "name": "Lao",
+     "logp": -11.511457443237305,
+     "train_lines": 23529,
+     "shift": 3.0197966945642327
+    },
+    {
+     "code": "tel_Telu",
+     "name": "Telugu",
+     "logp": -11.511492729187012,
+     "train_lines": 276504,
+     "shift": 3.7589941699157996
+    },
+    {
+     "code": "bjn_Latn",
+     "name": "Banjar",
+     "logp": -11.511512756347656,
+     "train_lines": 21475,
+     "shift": 2.992393424055737
+    },
+    {
+     "code": "azb_Arab",
+     "name": "South Azerbaijani",
+     "logp": -11.51169204711914,
+     "train_lines": 532,
+     "shift": 1.8829930468024934
+    },
+    {
+     "code": "kat_Geor",
+     "name": "Georgian",
+     "logp": -11.511706352233887,
+     "train_lines": 417604,
+     "shift": 3.8826866682146255
+    },
+    {
+     "code": "guj_Gujr",
+     "name": "Gujarati",
+     "logp": -11.511781692504883,
+     "train_lines": 836618,
+     "shift": 4.091136856025218
+    },
+    {
+     "code": "sin_Sinh",
+     "name": "Sinhala",
+     "logp": -11.511862754821777,
+     "train_lines": 361636,
+     "shift": 3.839518038020028
+    },
+    {
+     "code": "pan_Guru",
+     "name": "Eastern Panjabi",
+     "logp": -11.511968612670898,
+     "train_lines": 357487,
+     "shift": 3.8360562830455986
+    }
+   ],
+   "claim_ids": [
+    "C1",
+    "C3",
+    "C9"
+   ]
+  },
+  {
+   "key": "dialect-fixed",
+   "title": "Mesopotamian Arabic read as Modern Standard Arabic, fixed by the correction",
+   "gold": "acm_Arab",
+   "gold_name": "Mesopotamian Arabic",
+   "line_id": 916,
+   "sentence": "عادة ما تكون أكو أجور للتسجيل بهاي البرامج التعليمية.",
+   "lang": "acm-Arab",
+   "dir": "rtl",
+   "decisions": {
+    "none": "arb_Arab",
+    "half": "arb_Arab",
+    "full": "acm_Arab"
+   },
+   "candidates": [
+    {
+     "code": "arb_Arab",
+     "name": "Modern Standard Arabic",
+     "logp": -0.3803485631942749,
+     "train_lines": 7000000,
+     "shift": 4.728426212105876
+    },
+    {
+     "code": "ajp_Arab",
+     "name": "South Levantine Arabic",
+     "logp": -1.7129265069961548,
+     "train_lines": 28190,
+     "shift": 3.074016775232447
+    },
+    {
+     "code": "acm_Arab",
+     "name": "Mesopotamian Arabic",
+     "logp": -2.048597812652588,
+     "train_lines": 4862,
+     "shift": 2.546761546462821
+    },
+    {
+     "code": "apc_Arab",
+     "name": "North Levantine Arabic",
+     "logp": -5.504263401031494,
+     "train_lines": 67952,
+     "shift": 3.337967055765916
+    },
+    {
+     "code": "aeb_Arab",
+     "name": "Tunisian Arabic",
+     "logp": -6.195629119873047,
+     "train_lines": 18758,
+     "shift": 2.951812682120665
+    },
+    {
+     "code": "ars_Arab",
+     "name": "Najdi Arabic",
+     "logp": -7.309579849243164,
+     "train_lines": 23194,
+     "shift": 3.0154946710549946
+    },
+    {
+     "code": "ary_Arab",
+     "name": "Moroccan Arabic",
+     "logp": -7.879432678222656,
+     "train_lines": 25411,
+     "shift": 3.042881229037394
+    },
+    {
+     "code": "arz_Arab",
+     "name": "Egyptian Arabic",
+     "logp": -9.968008041381836,
+     "train_lines": 52327,
+     "shift": 3.2595803307691953
+    },
+    {
+     "code": "acq_Arab",
+     "name": "Ta’izzi-Adeni Arabic",
+     "logp": -11.433059692382812,
+     "train_lines": 1598,
+     "shift": 2.212952437897866
+    },
+    {
+     "code": "lmo_Latn",
+     "name": "Lombard",
+     "logp": -11.485330581665039,
+     "train_lines": 35402,
+     "shift": 3.1423570784103307
+    },
+    {
+     "code": "zsm_Latn",
+     "name": "Standard Malay",
+     "logp": -11.489925384521484,
+     "train_lines": 404380,
+     "shift": 3.8730330926763874
+    },
+    {
+     "code": "mag_Deva",
+     "name": "Magahi",
+     "logp": -11.501562118530273,
+     "train_lines": 6208,
+     "shift": 2.6200782185589166
+    },
+    {
+     "code": "gla_Latn",
+     "name": "Scottish Gaelic",
+     "logp": -11.504279136657715,
+     "train_lines": 52665,
+     "shift": 3.261511913181193
+    },
+    {
+     "code": "pbt_Arab",
+     "name": "Southern Pasto",
+     "logp": -11.506938934326172,
+     "train_lines": 63256,
+     "shift": 3.316483579125229
+    },
+    {
+     "code": "npi_Deva",
+     "name": "Nepali",
+     "logp": -11.5072660446167,
+     "train_lines": 60345,
+     "shift": 3.3023500119155993
+    },
+    {
+     "code": "ace_Latn",
+     "name": "Acehnese",
+     "logp": -11.507577896118164,
+     "train_lines": 18032,
+     "shift": 2.9399709708838673
+    },
+    {
+     "code": "awa_Deva",
+     "name": "Awadhi",
+     "logp": -11.508068084716797,
+     "train_lines": 4957,
+     "shift": 2.552566799406172
+    },
+    {
+     "code": "snd_Arab",
+     "name": "Sindhi",
+     "logp": -11.508951187133789,
+     "train_lines": 26107,
+     "shift": 3.0509876269756546
+    },
+    {
+     "code": "glg_Latn",
+     "name": "Galician",
+     "logp": -11.509247779846191,
+     "train_lines": 42017,
+     "shift": 3.1937488731828796
+    },
+    {
+     "code": "taq_Latn",
+     "name": "Tamasheq",
+     "logp": -11.509693145751953,
+     "train_lines": 10266,
+     "shift": 2.770977822936074
+    }
+   ],
+   "claim_ids": [
+    "C1",
+    "C3",
+    "C9"
+   ]
+  },
+  {
+   "key": "arb-lost",
+   "title": "Modern Standard Arabic, right before the correction and wrong after it",
+   "gold": "arb_Arab",
+   "gold_name": "Modern Standard Arabic",
+   "line_id": 2,
+   "sentence": "مثل باقي الخبراء الآخرين، فهو متشكك فيما إذا كان يمكن علاج السكري، مع ملاحظة أن هذه النتائج ليس لها علاقة بالناس الذي لديهم السكري من النوع الأول سابقاً.",
+   "lang": "arb-Arab",
+   "dir": "rtl",
+   "decisions": {
+    "none": "arb_Arab",
+    "half": "ary_Arab",
+    "full": "ary_Arab"
+   },
+   "candidates": [
+    {
+     "code": "arb_Arab",
+     "name": "Modern Standard Arabic",
+     "logp": -0.3928649127483368,
+     "train_lines": 7000000,
+     "shift": 4.728426212105876
+    },
+    {
+     "code": "ary_Arab",
+     "name": "Moroccan Arabic",
+     "logp": -1.1398062705993652,
+     "train_lines": 25411,
+     "shift": 3.042881229037394
+    },
+    {
+     "code": "arz_Arab",
+     "name": "Egyptian Arabic",
+     "logp": -5.404646873474121,
+     "train_lines": 52327,
+     "shift": 3.2595803307691953
+    },
+    {
+     "code": "ars_Arab",
+     "name": "Najdi Arabic",
+     "logp": -7.664611339569092,
+     "train_lines": 23194,
+     "shift": 3.0154946710549946
+    },
+    {
+     "code": "aeb_Arab",
+     "name": "Tunisian Arabic",
+     "logp": -9.601509094238281,
+     "train_lines": 18758,
+     "shift": 2.951812682120665
+    },
+    {
+     "code": "ajp_Arab",
+     "name": "South Levantine Arabic",
+     "logp": -10.781770706176758,
+     "train_lines": 28190,
+     "shift": 3.074016775232447
+    },
+    {
+     "code": "apc_Arab",
+     "name": "North Levantine Arabic",
+     "logp": -11.309813499450684,
+     "train_lines": 67952,
+     "shift": 3.337967055765916
+    },
+    {
+     "code": "uig_Arab",
+     "name": "Uyghur",
+     "logp": -11.369126319885254,
+     "train_lines": 57231,
+     "shift": 3.2864552965810883
+    },
+    {
+     "code": "ckb_Arab",
+     "name": "Central Kurdish",
+     "logp": -11.390213012695312,
+     "train_lines": 17792,
+     "shift": 2.9359512591150927
+    },
+    {
+     "code": "snd_Arab",
+     "name": "Sindhi",
+     "logp": -11.494054794311523,
+     "train_lines": 26107,
+     "shift": 3.0509876269756546
+    },
+    {
+     "code": "prs_Arab",
+     "name": "Dari",
+     "logp": -11.504310607910156,
+     "train_lines": 6662,
+     "shift": 2.6412525056260874
+    },
+    {
+     "code": "kas_Arab",
+     "name": "Kashmiri",
+     "logp": -11.505851745605469,
+     "train_lines": 6203,
+     "shift": 2.6198364974919355
+    },
+    {
+     "code": "acq_Arab",
+     "name": "Ta’izzi-Adeni Arabic",
+     "logp": -11.505908012390137,
+     "train_lines": 1598,
+     "shift": 2.212952437897866
+    },
+    {
+     "code": "bjn_Arab",
+     "name": "Banjar",
+     "logp": -11.506625175476074,
+     "train_lines": 6192,
+     "shift": 2.619304024580869
+    },
+    {
+     "code": "pes_Arab",
+     "name": "Western Persian",
+     "logp": -11.507671356201172,
+     "train_lines": 1758215,
+     "shift": 4.313942894344633
+    },
+    {
+     "code": "dzo_Tibt",
+     "name": "Dzongkha",
+     "logp": -11.507914543151855,
+     "train_lines": 6899,
+     "shift": 2.6517395257638325
+    },
+    {
+     "code": "npi_Deva",
+     "name": "Nepali",
+     "logp": -11.508292198181152,
+     "train_lines": 60345,
+     "shift": 3.3023500119155993
+    },
+    {
+     "code": "urd_Arab",
+     "name": "Urdu",
+     "logp": -11.508569717407227,
+     "train_lines": 412736,
+     "shift": 3.8791690327110144
+    },
+    {
+     "code": "ace_Arab",
+     "name": "Acehnese",
+     "logp": -11.510504722595215,
+     "train_lines": 6191,
+     "shift": 2.6192555710557697
+    },
+    {
+     "code": "pbt_Arab",
+     "name": "Southern Pasto",
+     "logp": -11.510622024536133,
+     "train_lines": 63256,
+     "shift": 3.316483579125229
+    }
+   ],
+   "claim_ids": [
+    "C1",
+    "C3",
+    "C11"
+   ]
+  },
+  {
+   "key": "other-fixed",
+   "title": "Asturian read as Spanish, fixed by the correction",
+   "gold": "ast_Latn",
+   "gold_name": "Asturian",
+   "line_id": 239,
+   "sentence": "Giancarlo Fisichella perdió’l control del coche y terminó la carrera al poco d’empezar. ",
+   "lang": "ast-Latn",
+   "dir": "ltr",
+   "decisions": {
+    "none": "spa_Latn",
+    "half": "spa_Latn",
+    "full": "ast_Latn"
+   },
+   "candidates": [
+    {
+     "code": "spa_Latn",
+     "name": "Spanish",
+     "logp": -0.4540805518627167,
+     "train_lines": 677548,
+     "shift": 4.027870703380448
+    },
+    {
+     "code": "ast_Latn",
+     "name": "Asturian",
+     "logp": -1.0717610120773315,
+     "train_lines": 35815,
+     "shift": 3.145836623714565
+    },
+    {
+     "code": "fur_Latn",
+     "name": "Friulian",
+     "logp": -4.154691696166992,
+     "train_lines": 55622,
+     "shift": 3.277900225628957
+    },
+    {
+     "code": "cat_Latn",
+     "name": "Catalan",
+     "logp": -6.091257572174072,
+     "train_lines": 115963,
+     "shift": 3.498307936107282
+    },
+    {
+     "code": "ita_Latn",
+     "name": "Italian",
+     "logp": -6.347445011138916,
+     "train_lines": 479663,
+     "shift": 3.9242517158924453
+    },
+    {
+     "code": "srd_Latn",
+     "name": "Sardinian",
+     "logp": -6.731288909912109,
+     "train_lines": 47480,
+     "shift": 3.2304191546170813
+    },
+    {
+     "code": "eus_Latn",
+     "name": "Basque",
+     "logp": -7.6387128829956055,
+     "train_lines": 622029,
+     "shift": 4.002222598328602
+    },
+    {
+     "code": "ayr_Latn",
+     "name": "Central Aymara",
+     "logp": -8.2902193069458,
+     "train_lines": 142628,
+     "shift": 3.5603985363371113
+    },
+    {
+     "code": "vec_Latn",
+     "name": "Venetian",
+     "logp": -8.683050155639648,
+     "train_lines": 43478,
+     "shift": 3.2040031026051374
+    },
+    {
+     "code": "grn_Latn",
+     "name": "Guarani",
+     "logp": -8.992569923400879,
+     "train_lines": 57458,
+     "shift": 3.2876428575316115
+    },
+    {
+     "code": "pap_Latn",
+     "name": "Papiamento",
+     "logp": -9.06484603881836,
+     "train_lines": 403991,
+     "shift": 3.8727443638402264
+    },
+    {
+     "code": "lmo_Latn",
+     "name": "Lombard",
+     "logp": -9.092967987060547,
+     "train_lines": 35402,
+     "shift": 3.1423570784103307
+    },
+    {
+     "code": "hat_Latn",
+     "name": "Haitian Creole",
+     "logp": -9.421595573425293,
+     "train_lines": 299853,
+     "shift": 3.783314290064732
+    },
+    {
+     "code": "hun_Latn",
+     "name": "Hungarian",
+     "logp": -9.88277816772461,
+     "train_lines": 2870535,
+     "shift": 4.461002694453969
+    },
+    {
+     "code": "gla_Latn",
+     "name": "Scottish Gaelic",
+     "logp": -10.272385597229004,
+     "train_lines": 52665,
+     "shift": 3.261511913181193
+    },
+    {
+     "code": "slk_Latn",
+     "name": "Slovak",
+     "logp": -10.305989265441895,
+     "train_lines": 3153492,
+     "shift": 4.4892062904656465
+    },
+    {
+     "code": "dan_Latn",
+     "name": "Danish",
+     "logp": -10.322370529174805,
+     "train_lines": 2789406,
+     "shift": 4.45240176837139
+    },
+    {
+     "code": "pol_Latn",
+     "name": "Polish",
+     "logp": -10.407867431640625,
+     "train_lines": 3403455,
+     "shift": 4.512090495029753
+    },
+    {
+     "code": "ron_Latn",
+     "name": "Romanian",
+     "logp": -10.449228286743164,
+     "train_lines": 443200,
+     "shift": 3.900532924324563
+    },
+    {
+     "code": "tuk_Latn",
+     "name": "Turkmen",
+     "logp": -10.450629234313965,
+     "train_lines": 160757,
+     "shift": 3.5962947561091396
+    }
+   ],
+   "claim_ids": [
+    "C1",
+    "C3",
+    "C10"
+   ]
+  },
+  {
+   "key": "other-lost",
+   "title": "Afrikaans, right before the correction and wrong after it",
+   "gold": "afr_Latn",
+   "gold_name": "Afrikaans",
+   "line_id": 855,
+   "sentence": "Dink aan ‘n ski-roete as soortgelyk aan ‘n stap roete.",
+   "lang": "af-Latn",
+   "dir": "ltr",
+   "decisions": {
+    "none": "afr_Latn",
+    "half": "afr_Latn",
+    "full": "lim_Latn"
+   },
+   "candidates": [
+    {
+     "code": "afr_Latn",
+     "name": "Afrikaans",
+     "logp": -0.37318891286849976,
+     "train_lines": 1045638,
+     "shift": 4.158041335020441
+    },
+    {
+     "code": "lim_Latn",
+     "name": "Limburgish",
+     "logp": -1.1664071083068848,
+     "train_lines": 48151,
+     "shift": 3.234629155632778
+    },
+    {
+     "code": "nld_Latn",
+     "name": "Dutch",
+     "logp": -11.477747917175293,
+     "train_lines": 2929602,
+     "shift": 4.467113140676762
+    },
+    {
+     "code": "som_Latn",
+     "name": "Somali",
+     "logp": -11.490378379821777,
+     "train_lines": 217413,
+     "shift": 3.686866214846861
+    },
+    {
+     "code": "pap_Latn",
+     "name": "Papiamento",
+     "logp": -11.500107765197754,
+     "train_lines": 403991,
+     "shift": 3.8727443638402264
+    },
+    {
+     "code": "est_Latn",
+     "name": "Estonian",
+     "logp": -11.511216163635254,
+     "train_lines": 3331470,
+     "shift": 4.505677261797438
+    },
+    {
+     "code": "dik_Latn",
+     "name": "Southwestern Dinka",
+     "logp": -11.511847496032715,
+     "train_lines": 25911,
+     "shift": 3.0487268603845186
+    },
+    {
+     "code": "gaz_Latn",
+     "name": "West Central Oromo",
+     "logp": -11.511923789978027,
+     "train_lines": 335769,
+     "shift": 3.817253610752653
+    },
+    {
+     "code": "tuk_Latn",
+     "name": "Turkmen",
+     "logp": -11.512175559997559,
+     "train_lines": 160757,
+     "shift": 3.5962947561091396
+    },
+    {
+     "code": "hne_Deva",
+     "name": "Chhattisgarhi",
+     "logp": -11.512308120727539,
+     "train_lines": 52819,
+     "shift": 3.2623878760347793
+    },
+    {
+     "code": "mos_Latn",
+     "name": "Mossi",
+     "logp": -11.512324333190918,
+     "train_lines": 197187,
+     "shift": 3.65757233881703
+    },
+    {
+     "code": "kmr_Latn",
+     "name": "Northern Kurdish",
+     "logp": -11.512347221374512,
+     "train_lines": 15490,
+     "shift": 2.894384980023274
+    },
+    {
+     "code": "sun_Latn",
+     "name": "Sundanese",
+     "logp": -11.512587547302246,
+     "train_lines": 47458,
+     "shift": 3.2302801165055106
+    },
+    {
+     "code": "arz_Arab",
+     "name": "Egyptian Arabic",
+     "logp": -11.512609481811523,
+     "train_lines": 52327,
+     "shift": 3.2595803307691953
+    },
+    {
+     "code": "yor_Latn",
+     "name": "Yoruba",
+     "logp": -11.512679100036621,
+     "train_lines": 531904,
+     "shift": 3.9552654902738094
+    },
+    {
+     "code": "ace_Latn",
+     "name": "Acehnese",
+     "logp": -11.512699127197266,
+     "train_lines": 18032,
+     "shift": 2.9399709708838673
+    },
+    {
+     "code": "nso_Latn",
+     "name": "Northern Sotho",
+     "logp": -11.51270866394043,
+     "train_lines": 560068,
+     "shift": 3.970744045173272
+    },
+    {
+     "code": "zsm_Latn",
+     "name": "Standard Malay",
+     "logp": -11.512795448303223,
+     "train_lines": 404380,
+     "shift": 3.8730330926763874
+    },
+    {
+     "code": "vie_Latn",
+     "name": "Vietnamese",
+     "logp": -11.512803077697754,
+     "train_lines": 881145,
+     "shift": 4.106693243122094
+    },
+    {
+     "code": "eng_Latn",
+     "name": "English",
+     "logp": -11.512808799743652,
+     "train_lines": 7544560,
+     "shift": 4.7509011995152575
+    }
+   ],
+   "claim_ids": [
+    "C1",
+    "C3",
+    "C10"
+   ]
+  }
+ ],
+ "sources": {
+  "npz_sha256": "97880e8953eeaedabda76057e9e68df11f9e671f883e9698dfdce890aae243ad",
+  "metrics_sha256": "c5a54c0b619e8c6634de9383f86c5d7e5a3eee2d8a0fbd473ee90816bdaae0ae",
+  "appendix_sha256": "fc5159ecb3f745a6a7e8ba2a288a722867e0f335d532662daee399265d3a94a3",
+  "flores_tar_sha256": "b8b0b76783024b85797e5cc75064eb83fc5288b41e9654dabc7be6ae944011f6"
+ },
+ "data_sha256": "7f8f1e448a52604dc8621ea29ada9830932e22f6eb2a6be88aa7cd4ba420e83f"
+}

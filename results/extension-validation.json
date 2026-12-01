@@ -1,0 +1,278 @@
+{
+ "validator": "validate/validate_extension.py",
+ "label": "separately implemented local validation",
+ "inputs": {
+  "results/extension/predictions-devtest.npz": "97880e8953eeaedabda76057e9e68df11f9e671f883e9698dfdce890aae243ad",
+  "results/extension/metrics.json": "c5a54c0b619e8c6634de9383f86c5d7e5a3eee2d8a0fbd473ee90816bdaae0ae",
+  "data/paper_appendix_b.tsv": "fc5159ecb3f745a6a7e8ba2a288a722867e0f335d532662daee399265d3a94a3",
+  "PROTOCOL.md": "de12a56e1915c7d049cc39cb5112c460812aeaf07abbf4d031e504eefc4569c3",
+  "results/freeze.json": "1259fae635599c82b3c0d2ada4c5d6cb66d9223e943ac78278d1b8e4d0d852cd",
+  "results/extension/receipt-predict.json.gz": "7e1947eb04821ff5a5a18b0566604c8719f0c3837ec273bceff6f158182a7687"
+ },
+ "passed": true,
+ "checks": [
+  {
+   "name": "sealed hash of PROTOCOL.md",
+   "ok": true,
+   "detail": "sha256 de12a56e1915 against freeze.json de12a56e1915"
+  },
+  {
+   "name": "sealed hash of data/paper_appendix_b.tsv",
+   "ok": true,
+   "detail": "sha256 fc5159ecb3f7 against freeze.json fc5159ecb3f7"
+  },
+  {
+   "name": "prediction receipt hashes",
+   "ok": true,
+   "detail": "model.bin and paper_appendix_b.tsv hashes in the receipt equal inputs.json and freeze.json: True; return code 0"
+  },
+  {
+   "name": "split",
+   "ok": true,
+   "detail": "FLORES-200 line counts over the 201 classes: devtest [1012], dev [997]; the archive's 1012 ids match devtest only"
+  },
+  {
+   "name": "array lengths agree",
+   "ok": true,
+   "detail": "203412 rows in every array: True"
+  },
+  {
+   "name": "class set",
+   "ok": true,
+   "detail": "201 unique codes of 201; equal to the 201 Appendix B codes: True; excluded codes present: []"
+  },
+  {
+   "name": "cohort membership",
+   "ok": true,
+   "detail": "203412 lines against 201 x 1012 = 203412; each (class, sentence id) pair once: True"
+  },
+  {
+   "name": "row order",
+   "ok": true,
+   "detail": "rows sorted by class index, then sentence id"
+  },
+  {
+   "name": "top-20 log-probabilities sorted",
+   "ok": true,
+   "detail": "each row in descending order"
+  },
+  {
+   "name": "control is the raw argmax",
+   "ok": true,
+   "detail": "0 of 203412 lines differ from the top-ranked label"
+  },
+  {
+   "name": "corrected decisions from top-20 scores and Appendix B counts",
+   "ok": true,
+   "detail": "0 of 203412 lines differ from argmax(log p minus 0.3 log n_l) over the stored top 20; lines where the stored top 20 cannot rule out a class outside them: 1"
+  },
+  {
+   "name": "corrected_half decisions from top-20 scores and Appendix B counts",
+   "ok": true,
+   "detail": "0 of 203412 lines differ from argmax(log p minus 0.15 log n_l) over the stored top 20; lines where the stored top 20 cannot rule out a class outside them: 0"
+  },
+  {
+   "name": "corrected label rank",
+   "ok": true,
+   "detail": "max rank 11 (stored 11); 0 lines at rank 19 or deeper (stored 0)"
+  },
+  {
+   "name": "run sizes",
+   "ok": true,
+   "detail": "lines 203412, classes 201, ids 1012, n_boot 2000, seed 20261201"
+  },
+  {
+   "name": "8 Arabic dialect classes from Appendix B",
+   "ok": true,
+   "detail": "rows without NLLB values: ['acm_Arab', 'acq_Arab', 'aeb_Arab', 'ajp_Arab', 'apc_Arab', 'ars_Arab', 'ary_Arab', 'arz_Arab']"
+  },
+  {
+   "name": "macro F1 and FPR, 8 arms x 6 class sets",
+   "ok": true,
+   "detail": "largest absolute difference from metrics.json 0"
+  },
+  {
+   "name": "per-class F1, recall, FPR",
+   "ok": true,
+   "detail": "201 classes x 2 arms x 3 measures; largest absolute difference 0"
+  },
+  {
+   "name": "primary endpoint Delta macro F1",
+   "ok": true,
+   "detail": "recomputed 0.002641468, stored 0.002641468"
+  },
+  {
+   "name": "discordant line counts",
+   "ok": true,
+   "detail": "recomputed 1383 = 448 control only + 935 corrected only; stored 1383 = 448 + 935"
+  },
+  {
+   "name": "secondary Delta values (half correction, 5 placebos)",
+   "ok": true,
+   "detail": "largest absolute difference 0"
+  },
+  {
+   "name": "mechanism measures",
+   "ok": true,
+   "detail": "control: recall over 9 low-count classes 0.243961, false positives into arb_Arab and zho_Hant 3299, mean F1 over 190 other classes 0.966759; corrected: recall over 9 low-count classes 0.256478, false positives into arb_Arab and zho_Hant 2540, mean F1 over 190 other classes 0.969471 (the stored key says 192; AMENDMENT-1.md records it as 190)"
+  },
+  {
+   "name": "devtest replay against Table 1 and Appendix B",
+   "ok": true,
+   "detail": "control F1 0.9273 against 0.927, FPR 0.0332 against 0.033, mean absolute per-class F1 difference 0.000072"
+  },
+  {
+   "name": "bootstrap intervals (independent draw, same seed and size)",
+   "ok": true,
+   "detail": "primary [0.00229, 0.00299] against stored [0.00230, 0.00299]; largest endpoint difference over 7 intervals 2.1e-05 (tolerance 0.0001); identical to 1e-9: False"
+  },
+  {
+   "name": "decision rule",
+   "ok": true,
+   "detail": "Delta 0.00264, interval [0.00229, 0.00299], half-width 0.00035, 1383 discordant: tie (stored tie)"
+  }
+ ],
+ "corruption_tests": [
+  {
+   "name": "reorder: corrected column shifted one row against the others",
+   "rejected": true,
+   "failed_checks": [
+    "corrected decisions from top-20 scores and Appendix B counts",
+    "corrected label rank",
+    "macro F1 and FPR, 8 arms x 6 class sets",
+    "per-class F1, recall, FPR",
+    "primary endpoint Delta macro F1",
+    "discordant line counts",
+    "mechanism measures"
+   ]
+  },
+  {
+   "name": "reorder: all rows shuffled together",
+   "rejected": true,
+   "failed_checks": [
+    "row order"
+   ]
+  },
+  {
+   "name": "score change: stored primary Delta raised by 0.0005",
+   "rejected": true,
+   "failed_checks": [
+    "primary endpoint Delta macro F1"
+   ]
+  },
+  {
+   "name": "score change: one stored per-class F1 raised by 0.01",
+   "rejected": true,
+   "failed_checks": [
+    "per-class F1, recall, FPR"
+   ]
+  },
+  {
+   "name": "score change: one line's top log-probability raised by 5",
+   "rejected": true,
+   "failed_checks": [
+    "corrected decisions from top-20 scores and Appendix B counts",
+    "corrected_half decisions from top-20 scores and Appendix B counts"
+   ]
+  },
+  {
+   "name": "membership change: all 201 lines of sentence id 17 dropped",
+   "rejected": true,
+   "failed_checks": [
+    "cohort membership",
+    "row order",
+    "run sizes",
+    "macro F1 and FPR, 8 arms x 6 class sets",
+    "per-class F1, recall, FPR",
+    "primary endpoint Delta macro F1",
+    "discordant line counts",
+    "secondary Delta values (half correction, 5 placebos)",
+    "mechanism measures",
+    "devtest replay against Table 1 and Appendix B"
+   ]
+  },
+  {
+   "name": "membership change: one line's sentence id replaced by a neighbour's",
+   "rejected": true,
+   "failed_checks": [
+    "cohort membership",
+    "row order"
+   ]
+  },
+  {
+   "name": "membership change: one class replaced by the excluded aka_Latn",
+   "rejected": true,
+   "failed_checks": [
+    "class set"
+   ]
+  },
+  {
+   "name": "label flip: one true label",
+   "rejected": true,
+   "failed_checks": [
+    "cohort membership",
+    "row order",
+    "macro F1 and FPR, 8 arms x 6 class sets",
+    "per-class F1, recall, FPR",
+    "primary endpoint Delta macro F1",
+    "secondary Delta values (half correction, 5 placebos)",
+    "mechanism measures",
+    "devtest replay against Table 1 and Appendix B"
+   ]
+  },
+  {
+   "name": "label flip: one control decision",
+   "rejected": true,
+   "failed_checks": [
+    "control is the raw argmax",
+    "macro F1 and FPR, 8 arms x 6 class sets",
+    "per-class F1, recall, FPR",
+    "primary endpoint Delta macro F1",
+    "discordant line counts",
+    "secondary Delta values (half correction, 5 placebos)",
+    "mechanism measures",
+    "devtest replay against Table 1 and Appendix B"
+   ]
+  },
+  {
+   "name": "label flip: one corrected decision",
+   "rejected": true,
+   "failed_checks": [
+    "corrected decisions from top-20 scores and Appendix B counts",
+    "corrected label rank",
+    "macro F1 and FPR, 8 arms x 6 class sets",
+    "per-class F1, recall, FPR",
+    "primary endpoint Delta macro F1",
+    "discordant line counts",
+    "mechanism measures"
+   ]
+  }
+ ],
+ "corruption_note": "corrupted copies are checked in memory with every content check except the bootstrap",
+ "recomputed": {
+  "corrected_lines_not_provable_from_top20": 1,
+  "corrected_half_lines_not_provable_from_top20": 0,
+  "control_f1_201": 0.9273038014185739,
+  "corrected_f1_201": 0.9299452690917008,
+  "corrected_half_f1_201": 0.9287890034101935,
+  "placebo_0_f1_201": 0.9265945298029122,
+  "placebo_1_f1_201": 0.9266112620212394,
+  "placebo_2_f1_201": 0.9245877989270651,
+  "placebo_3_f1_201": 0.9272461161426985,
+  "placebo_4_f1_201": 0.9268989786324944,
+  "primary_endpoint": 0.002641467673126896,
+  "discordant_lines": 1383,
+  "control_only_correct": 448,
+  "corrected_only_correct": 935,
+  "ci95_independent_bootstrap": [
+   0.002285665606923862,
+   0.0029865526577693034
+  ],
+  "outcome": "tie"
+ },
+ "not_checked": [
+  "fastText predictions themselves (PROTOCOL.md, Validation scope)",
+  "placebo decisions against scores: the permutations are not stored, so only their metrics are recomputed",
+  "1 of 203412 corrected decisions: a class outside the stored top 20 cannot be ruled out from stored values alone; the decision equals the top-20 argmax"
+ ]
+}

@@ -1,0 +1,24 @@
+{
+ "model": {
+  "repository": "https://huggingface.co/laurievb/OpenLID",
+  "revision": "be5bd6c7f8d7c89e17d6bf1b37fff377c3f5430e",
+  "file": "model.bin",
+  "url": "https://huggingface.co/laurievb/OpenLID/resolve/be5bd6c7f8d7c89e17d6bf1b37fff377c3f5430e/model.bin",
+  "bytes": 1233956788,
+  "sha256": "0e2bc6d0d3048b38c4e2e8aa77b4618108670eb91cb72544d3340f605964a78b",
+  "cache_path": "cache/models/laurievb-OpenLID-be5bd6c/model.bin",
+  "license": "gpl-3.0 (model card)"
+ },
+ "flores200": {
+  "url": "https://dl.fbaipublicfiles.com/nllb/flores200_dataset.tar.gz",
+  "bytes": 25585843,
+  "sha256": "b8b0b76783024b85797e5cc75064eb83fc5288b41e9654dabc7be6ae944011f6",
+  "cache_path": "cache/datasets/flores200/flores200_dataset.tar.gz",
+  "unpacked_to": "cache/datasets/flores200/flores200_dataset",
+  "license": "CC-BY-SA 4.0"
+ },
+ "paper_appendix_b": {
+  "source": "Appendix B table, arXiv 2305.13820v1 LaTeX source (same numbers as the ACL Anthology PDF, DOI 10.18653/v1/2023.acl-short.75)",
+  "package_path": "data/paper_appendix_b.tsv"
+ }
+}

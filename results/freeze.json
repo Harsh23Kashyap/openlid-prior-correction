@@ -1,0 +1,16 @@
+{
+ "label": "protocol",
+ "sealed_at": "2026-12-01T19:03:31+0530",
+ "files": {
+  "PROTOCOL.md": "de12a56e1915c7d049cc39cb5112c460812aeaf07abbf4d031e504eefc4569c3",
+  "data/paper_appendix_b.tsv": "fc5159ecb3f745a6a7e8ba2a288a722867e0f335d532662daee399265d3a94a3",
+  "environment/inputs.json": "11239ebc856bcd3fbe24f823f4c63028f746a3985791aeca3605f32c9fd886b3",
+  "environment/pyproject.toml": "a962a65bb279a27cc6be3906f9cd99a04a2c69ed603620755561bcb634dc86e7",
+  "environment/uv.lock": "81d7dac3e34cd5bcfd157f1242040e32e2dc268c472bf25f8049381355721077",
+  "scripts/predict.py": "715ef9252fc5a185f3546b14c90de7e65a491e065b26caac1794d46e5e1ba94a",
+  "scripts/run_baseline_dev.py": "c52717bb8b73cfe552870097e248125f353c670a8941efaefd11120af73e3bb6",
+  "scripts/run_extension.py": "870568452176fb2d487c6141e9b422de371707998bdaccf5b147dce1d49fb594",
+  "src/lid_eval.py": "f76c17472331b0c2944229a4b5dfe0d601419856e4c8ff3064dea6818a8116db",
+  "tests/test_lid_eval.py": "21fbc224e1a5b1ff47b0e34f26657ab42b14ee683976f2f56174c326783925a2"
+ }
+}

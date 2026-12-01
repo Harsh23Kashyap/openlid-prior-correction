@@ -1,0 +1,40 @@
+started 2026-12-01T19:06:20+0530
+{
+ "primary": {
+  "delta_macro_f1_201": 0.002641467673126896,
+  "ci95": [
+   0.0022986087524269837,
+   0.002990547154390868
+  ],
+  "discordant_lines": 1383,
+  "control_only_correct": 448,
+  "corrected_only_correct": 935,
+  "outcome": "tie"
+ },
+ "mechanism": {
+  "mean_recall_low_count_confusion_classes": {
+   "control": 0.24396135265700483,
+   "corrected": 0.256477821695213
+  },
+  "false_positives_into_arb_Arab_and_zho_Hant": {
+   "control": 3299,
+   "corrected": 2540
+  },
+  "mean_f1_other_192_classes": {
+   "control": 0.9667586107570505,
+   "corrected": 0.9694712844144412
+  }
+ },
+ "fidelity": {
+  "control_f1_201": 0.9273038014185739,
+  "control_fpr_201": 0.03323550233024601,
+  "abs_diff_vs_table1": {
+   "f1_201": 0.0003038014185738902,
+   "fpr_201": 0.00023550233024600964
+  },
+  "mean_abs_per_class_f1_diff_vs_appendix_b": 7.205141784094752e-05,
+  "within_tolerance": true
+ }
+}
+exit 0
+finished 2026-12-01T19:07:24+0530
