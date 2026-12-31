@@ -15,7 +15,7 @@
     <header class="opening">
       <div class="opening-text">
         <h1>Can training data counts help OpenLID tell languages apart?</h1>
-        <p class="lede">OpenLID labels a line of text with one of 201 languages. It reads most Yue Chinese lines as Traditional Chinese and confuses 8 Arabic dialects with Modern Standard Arabic. Its training lines were sampled in proportion to p<sub>l</sub><sup>0.3</sup>, so we divided its scores by that prior to see whether the confusions go away.</p>
+        <p class="lede">OpenLID labels a line of text with one of 201 languages. It reads most Yue Chinese lines as Traditional Chinese and confuses 8 Arabic dialects with Modern Standard Arabic. Its training lines were sampled in proportion to p<sub>l</sub><sup>0.3</sup>, so we adjusted its scores using that prior and checked whether it confused those languages less often.</p>
         <dl class="results pair-list">
           <dt>Paper, FLORES-200 devtest</dt>
           <dd>Macro F1 0.927, macro FPR 0.033 (percent), Table 1</dd>
@@ -81,8 +81,8 @@
       </details>
       <details id="landed">
         <summary>Where the change landed: per-class results, same devtest</summary>
-        <p>The named confusions mostly stayed. Yue Chinese recall went from 3 to 6 of 1012 lines. Mean recall over the 9 low-count confusion classes (8 Arabic dialects and Yue Chinese) went from 0.2440 to 0.2565. False positives into arb_Arab plus zho_Hant fell from 3299 to 2540, and arb_Arab recall fell with them, from 599 to 467 of 1012 lines.</p>
-        <p>Most of the gain came from elsewhere. Of the summed per-class F1 change, 0.531 over 201 classes, 0.515 came from the 190 classes outside the named groups, 0.012 from the 9 low-count classes and 0.004 from arb_Arab and zho_Hant. 80 classes rose, 56 fell and 65 did not change. This split was computed after the run.</p>
+        <p>The largest named confusions persisted. Yue Chinese recall went from 3 to 6 of 1012 lines. Mean recall over the 9 low-count confusion classes (8 Arabic dialects and Yue Chinese) went from 0.2440 to 0.2565. False positives into arb_Arab plus zho_Hant fell from 3299 to 2540, and arb_Arab recall fell with them, from 599 to 467 of 1012 lines.</p>
+        <p>Most of the gain came from classes outside those groups. Of the summed per-class F1 change, 0.531 over 201 classes, 0.515 came from the 190 classes outside the named groups, 0.012 from the 9 low-count classes and 0.004 from arb_Arab and zho_Hant. 80 classes rose, 56 fell and 65 did not change. This split was computed after the run.</p>
       </details>
       <details id="application">
         <summary>What the line inspector does</summary>
@@ -90,7 +90,7 @@
       </details>
       <details id="methods">
         <summary>Methods and limits</summary>
-        <p>The training counts n<sub>l</sub> come from the paper's Appendix B and the exponent 0.3 from its Section 3.3; the training data itself was not counted. The test covers one domain with a uniform class mix, so it says nothing about skewed real traffic, where this correction is the wrong one. A fitted per-class offset could still find a prior effect that this fixed correction misses.</p>
+        <p>The training counts n<sub>l</sub> come from the paper's Appendix B and the exponent 0.3 from its Section 3.3; the training data itself was not counted. The test covers one domain with a uniform class mix, so it leaves open how this correction would perform when some languages are more common than others. A fitted per-class offset could still find a prior effect that this fixed correction misses.</p>
         <p>A protocol label error is recorded in AMENDMENT-1.md: the measure named "mean F1 over the other 192 classes" is a mean over 190 classes (0.9668 for the raw rule, 0.9695 corrected). It does not affect the primary result.</p>
       </details>
       <details id="evidence">
