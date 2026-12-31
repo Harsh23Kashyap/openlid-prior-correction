@@ -2,6 +2,9 @@
 
 An independent study of the paper An Open Dataset and Model for Language Identification (Burchell, Birch, Bogoychev and Heafield, ACL 2023, DOI 10.18653/v1/2023.acl-short.75). It replays the paper's headline result with the released OpenLID model, then tests one change to the model's decision rule.
 
+- [Live study and interactive explorer](https://harsh23kashyap.github.io/openlid-prior-correction/)
+- [GitHub repository](https://github.com/Harsh23Kashyap/openlid-prior-correction)
+
 ## The question
 
 OpenLID was trained on lines sampled in proportion to p_l^0.3. Its worst errors run from low-count classes into high-count neighbours: yue_Hant read as zho_Hant, and 8 Arabic dialects read as arb_Arab. On FLORES-200 devtest, does dividing the model's posterior by that training prior change macro F1, and do the changes land in those confusion groups?

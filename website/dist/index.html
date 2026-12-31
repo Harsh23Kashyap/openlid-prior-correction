@@ -3,9 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex">
   <meta name="color-scheme" content="light dark">
-  <title>Does OpenLID's training prior explain its confusions?</title>
+  <title>Can training data counts help OpenLID tell languages apart?</title>
   <meta name="description" content="An independent replay of OpenLID on FLORES-200 devtest, and a test of dividing its scores by the training prior.">
   <script type="module" crossorigin src="/openlid-prior-correction/assets/main-RTtI25PW.js"></script>
   <link rel="stylesheet" crossorigin href="/openlid-prior-correction/assets/main-tWm9UfGD.css">
@@ -15,7 +14,7 @@
   <main id="main">
     <header class="opening">
       <div class="opening-text">
-        <h1>Does OpenLID's training prior explain its confusions?</h1>
+        <h1>Can training data counts help OpenLID tell languages apart?</h1>
         <p class="lede">OpenLID labels a line of text with one of 201 languages. It reads most Yue Chinese lines as Traditional Chinese and confuses 8 Arabic dialects with Modern Standard Arabic. Its training lines were sampled in proportion to p<sub>l</sub><sup>0.3</sup>, so we divided its scores by that prior to see whether the confusions go away.</p>
         <dl class="results pair-list">
           <dt>Paper, FLORES-200 devtest</dt>
@@ -41,7 +40,7 @@
 
     <p id="status" class="status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
     <div id="error" class="error" hidden>
-      <p>The saved results could not be loaded, so the chart and the line inspector are missing. The text on this page does not depend on them.</p>
+      <p>The saved results could not load. Check your connection and try again.</p>
       <button id="retry" type="button">Retry</button>
     </div>
 
@@ -64,7 +63,7 @@
 
     <section id="inspector" aria-labelledby="inspector-h">
       <h2 id="inspector-h">Line inspector: one devtest line under both rules</h2>
-      <p>Pick a saved line, step the correction from none to full, and download the record.</p>
+      <p>Choose a saved line to see which language wins before and after the correction. Download the scores for that line.</p>
       <div id="app" class="inspector" hidden></div>
     </section>
 
@@ -113,5 +112,5 @@
     <p>Built by Harsh Kashyap.</p>
     <p>An independent study of An Open Dataset and Model for Language Identification (Burchell, Birch, Bogoychev and Heafield); not affiliated with or endorsed by its authors.</p>
   </footer>
-<p style="padding:1rem;text-align:center;font:inherit"><a href="https://github.com/Harsh23Kashyap/openlid-prior-correction">Source and supplied research evidence</a></p></body>
+</body>
 </html>
